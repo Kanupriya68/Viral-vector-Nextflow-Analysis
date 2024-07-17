@@ -1,2 +1,29 @@
 # nanopore_aav_qc
  Material for analysis of fast5 files in nanopore nextflow workflows for AAV QC reporting
+
+## Background
+In order to get read length, quality, and contamination stats from nanopore fast5 files, two nanopore workflows can be used:
+
+1. epi2me-labs/wf-basecalling – using the dorado basecaller to get fastq files from fast5 (the format that Salva has).
+Repo here: https://github.com/epi2me-labs/wf-basecalling
+
+2. epi2me-labs/wf-aav-qc – for doing the QC (read length, quality, percentage alignment of target vs. contamination).
+Repo here: https://github.com/epi2me-labs/wf-aav-qc
+
+## Samples and reference files
+
+-   Collection of fast5 files on G drive (Analytics for AAV2 Drug Substance release/NGS IND-EXP-1912) are the samples.
+
+-   Most of the reference sequences are also in this folder (Analytics for AAV2 Drug Substance release/ sequences) except for the human genome (I downloaded a repeat masked version from Ensembl).
+
+## Progress up to 15/07/2024
+
+-   Basecalling workflow working on fast5 files that Salva provided and the AAV QC workflow partially working.
+ 
+-   I had to fork the AAV QC workflow and remove contamination analysis to get the workflow to run.
+
+-   An issue arose with the ITR locations in the GFP plasmid. A specific sequence was not detected by the workflow which prevents it from executing. The 22bp deletion was available in the .dna file, so I simply copied the sequence and pasted it in the location it was deleted from. This edited file is the "deletion_inserted.fa" version. This needs to be checked with Salva to ensure this is an appropriate fix. Otherwise the workflow may need to be adjusted to accommodate the lack of this particular sequence (or a different workflow/analysis pipeline may need to be used).
+
+-   Not sure whether to run the pipeline on all the files and hope that there is some contamination or try to fix the issue in the code properly (e.g. display "No contamination" if there is 0% reads mapping to non-target).
+
+
