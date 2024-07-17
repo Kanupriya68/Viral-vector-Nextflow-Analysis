@@ -16,7 +16,14 @@ See code/example_nextflow_commands_and_parameters.sh for details of the docker i
 
 -   Collection of fast5 files on G drive (Analytics for AAV2 Drug Substance release/NGS IND-EXP-1912) are the samples.
 
+-   The fast5 files are from a single sample.
+
 -   Most of the reference sequences are also in this folder (Analytics for AAV2 Drug Substance release/ sequences) except for the human genome (I downloaded a repeat masked version from Ensembl).
+
+## Desired outputs
+
+-   Read lengths and quality.
+-   Contamination stats (e.g. % reads aligned to backbone, helper plasmids, etc... - see example aav-qc report for examples).
 
 ## Progress up to 15/07/2024
 
