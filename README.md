@@ -5,10 +5,12 @@
 In order to get read length, quality, and contamination stats from nanopore fast5 files, two nanopore workflows can be used:
 
 1. epi2me-labs/wf-basecalling – using the dorado basecaller to get fastq files from fast5 (the format that Salva has).
-Repo here: https://github.com/epi2me-labs/wf-basecalling
+Repo here: https://github.com/epi2me-labs/wf-basecalling. This also requires the docker image ontresearch/dorado.
 
 2. epi2me-labs/wf-aav-qc – for doing the QC (read length, quality, percentage alignment of target vs. contamination).
 Repo here: https://github.com/epi2me-labs/wf-aav-qc
+
+See code/example_nextflow_commands_and_parameters.sh for details of the docker image and nextflow workflows. THe two nanopore nextflow workflows need to be pulled as well.
 
 ## Samples and reference files
 

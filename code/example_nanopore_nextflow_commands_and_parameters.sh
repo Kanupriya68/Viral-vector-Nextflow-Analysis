@@ -1,3 +1,8 @@
+# docker image requirements
+# need to pull the ontresearch/dorado image for the base-calling workflow
+
+docker pull ontresearch/dorado:shac28cd94f2303b0493a4b16ca86e711852c2b8525
+
 # command and parameters for running base-calling workflow
 # The parameters below have been adjusted as follows:
 #	- Changed from singularity to docker (called "standard") in "profile".
@@ -13,7 +18,8 @@ nextflow run epi2me-labs/wf-basecalling \
 --input /mnt/c/Users/joddy/Documents/AAV_QC_files/AAV_sequences \    
 --dorado_ext fast5 \  
 --out_dir /mnt/c/Users/joddy/Documents/AAV_QC_files/output \   
---fastq_only True \    --basecaller_cfg dna_r10.4.1_e8.2_400bps_hac@v4.1.0 \    
+--fastq_only True \    
+--basecaller_cfg dna_r10.4.1_e8.2_400bps_hac@v4.1.0 \    
 --remora_cfg "dna_r10.4.1_e8.2_260bps_hac@v4.1.0_5mCG_5hmCG@v2" \   
 --qscore_filter 4
 
