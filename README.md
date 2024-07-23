@@ -14,7 +14,7 @@ See code/example_nextflow_commands_and_parameters.sh for details of the docker i
 
 ## Samples and reference files
 
--   Collection of fast5 files on G drive (Analytics for AAV2 Drug Substance release/NGS IND-EXP-1912) are the samples.
+-   Collection of fast5 files on non-clinical drive (Analytics for AAV2 Drug Substance release/NGS IND-EXP-1912) are the samples.
 
 -   The fast5 files are from a single sample.
 
