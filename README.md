@@ -35,4 +35,27 @@ See code/example_nextflow_commands_and_parameters.sh for details of the docker i
 
 -   Not sure whether to run the pipeline on all the files and hope that there is some contamination or try to fix the issue in the code properly (e.g. display "No contamination" if there is 0% reads mapping to non-target).
 
+## Progress up to 07/08/2024
+
+- Basecalling workflow completed
+- QC workflow completed. However, none of the plots are rendered in QC report other than read summary. I suspect that our refrence plasmid is incoorect.
+- Used below commands
+  
+````
+```
+nextflow run epi2me-labs/wf-aav-qc \
+    --fastq /mnt/c/Users/kpandey/'OneDrive - Cell and Gene Therapy Catapult'/Documents/Nanopore_AAV/output_pass_qscore4/SAMPLE.pass.fq \
+    --ref_host /mnt/c/Users/kpandey/'OneDrive - Cell and Gene Therapy Catapult'/Documents/Nanopore_AAV/sequences/Homo_sapiens.GRCh38.dna.alt.fa.gz \
+    --ref_helper /mnt/c/Users/kpandey/'OneDrive - Cell and Gene Therapy Catapult'/Documents/Nanopore_AAV/sequences/ pSNAP-tag_T7_2.fa \
+    --ref_rep_cap  /mnt/c/Users/kpandey/'OneDrive - Cell and Gene Therapy Catapult'/Documents/Nanopore_AAV/sequences/PF421_pDG_v3_ver_e.fa \
+    --ref_transgene_plasmid /mnt/c/Users/kpandey/'OneDrive - Cell and Gene Therapy Catapult'/Documents/Nanopore_AAV/sequences/PF1451_pGFPAnne_v3_ver_e.fa \
+    --itr1_start 68 \
+    --itr1_end 194 \
+    --itr2_start 4322 \
+    --itr2_end 4448 \
+    -profile standard
+```
+````
+
+
 
