@@ -1,3 +1,16 @@
+# nanopore_aav_basecalling
+
+````
+nextflow run epi2me-labs/wf-basecalling \
+	--basecaller_cfg 'dna_r10.4.1_e8.2_400bps_hac@v4.1.0' \
+	--dorado_ext 'fast5' \
+	--input NGS_IND-EXP-1912/fast5_pass \
+	--remora_cfg "dna_r10.4.1_e8.2_260bps_hac@v4.1.0_5mCG_5hmCG@v2" \
+	-profile standard
+--qscore_filter 0 \
+--out_dir output_pass_qscore0 \
+````
+
 # nanopore_aav_qc
  Material for analysis of fast5 files in nanopore nextflow workflows for AAV QC reporting
 
