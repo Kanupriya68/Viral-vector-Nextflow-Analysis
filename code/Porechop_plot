@@ -1,0 +1,36 @@
+# Load necessary libraries
+library(ggplot2)
+
+# Define the data
+split_reads <- 7275
+total_reads <- 268547
+unsplit_reads <- 796432
+
+start_trimmed_reads <- 267621
+end_trimmed_reads <- 120298
+
+# Calculate percentages
+split_percent <- (split_reads / total_reads) * 100
+unsplit_percent <- (unsplit_reads / total_reads) * 100
+start_trimmed_percent <- (start_trimmed_reads / total_reads) * 100
+end_trimmed_percent <- (end_trimmed_reads / total_reads) * 100
+
+# Create a data frame
+data <- data.frame(
+  category = c("Split (Middle Adapters)", 
+               "Trimmed from Start", 
+               "Trimmed from End"),
+  count = c(split_percent, start_trimmed_percent, end_trimmed_percent)
+)
+
+# Plot a bar plot using ggplot2
+ggplot(data, aes(x = category, y = count, fill = category)) +
+  geom_bar(stat = "identity") +
+  theme_minimal() +
+  labs(title = "Percentage of Reads Affected by Adapter Trimming (Start, End, Middle)",
+       y = "Percentage of Total Reads",
+       x = "") +
+  scale_fill_viridis(discrete = TRUE) +   # Apply viridis color scale
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  geom_text(aes(label = paste0(round(count, 2), "%")), vjust = -0.3)+
+  theme_classic()# Add percentage labels
