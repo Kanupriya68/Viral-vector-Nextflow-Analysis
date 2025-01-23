@@ -56,17 +56,18 @@ See code/example_nextflow_commands_and_parameters.sh for details of the docker i
   
 ````
 ```
-nextflow run epi2me-labs/wf-aav-qc \
-    --fastq /mnt/c/Users/kpandey/'OneDrive - Cell and Gene Therapy Catapult'/Documents/Nanopore_AAV/output_pass_qscore4/SAMPLE.pass.fq \
-    --ref_host /mnt/c/Users/kpandey/'OneDrive - Cell and Gene Therapy Catapult'/Documents/Nanopore_AAV/sequences/Homo_sapiens.GRCh38.dna.alt.fa.gz \
-    --ref_helper /mnt/c/Users/kpandey/'OneDrive - Cell and Gene Therapy Catapult'/Documents/Nanopore_AAV/sequences/ pSNAP-tag_T7_2.fa \
-    --ref_rep_cap  /mnt/c/Users/kpandey/'OneDrive - Cell and Gene Therapy Catapult'/Documents/Nanopore_AAV/sequences/PF421_pDG_v3_ver_e.fa \
-    --ref_transgene_plasmid /mnt/c/Users/kpandey/'OneDrive - Cell and Gene Therapy Catapult'/Documents/Nanopore_AAV/sequences/PF1451_pGFPAnne_v3_ver_e.fa \
-    --itr1_start 68 \
-    --itr1_end 194 \
-    --itr2_start 4322 \
-    --itr2_end 4448 \
-    -profile standard
+nextflow run epi2me-labs/wf-aav-qc
+--fastq /mnt/c/Users/kpandey/'OneDrive - Cell and Gene Therapy Catapult'/Documents/Nanopore_AAV/sequences/combined_sample.fastq
+--ref_host /mnt/c/Users/kpandey/'OneDrive - Cell and Gene Therapy Catapult'/Documents/Nanopore_AAV/sequences/Homo_sapiens.GRCh38.dna.primary_assembly.fa
+--ref_helper /mnt/c/Users/kpandey/'OneDrive - Cell and Gene Therapy Catapult'/Documents/Nanopore_AAV/sequences/pSNAP-tag_T7_2.fa
+--ref_rep_cap  /mnt/c/Users/kpandey/'OneDrive - Cell and Gene Therapy Catapult'/Documents/Nanopore_AAV/sequences/PF421_pDG_v3_ver_e.fa
+--ref_transgene_plasmid /mnt/c/Users/kpandey/'OneDrive - Cell and Gene Therapy Catapult'/Documents/Nanopore_AAV/sequences/PF1451_pGFPAnne_v3_ver_e_deletion_inserted.fa
+--itr1_start 68
+--itr1_end 194
+--itr2_start 4322
+--itr2_end 4448
+-profile standard
+--override_basecaller_cfg dna_r10.4.1_e8.2_400bps_sup@v5.0.0
 ```
 ````
 
